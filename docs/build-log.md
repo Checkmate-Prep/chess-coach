@@ -1077,3 +1077,21 @@ Arrow keys were built first (plan and trap viewers, Explore) and dropped on requ
 **Changed along the way:** to line up the bottoms, the Contribute card first grew to fill the column; that was replaced by keeping both cards their natural size and aligning the column to the bottom of the left one. The list lines in "How it works" and "Contribute" lost their final full stops, to match the feature list. The first bullet now reads "The code is open source", with "open source" as the link. A new `CONTRIBUTING.md` explains how to report issues, run the app locally, the rules that matter, tests and pull requests; "Contributions" in the last bullet links to it. Claude recommended MIT (AGPLv3 if stopping closed hosted clones mattered more); a `LICENSE` file (MIT, Artware Solutions LLC) was added, with a Licence section in the README and in `CONTRIBUTING.md`. Stockfish stays GPL in `app/vendor/`, and the name and logo stay outside the licence.
 
 **Checked:** headless Chromium in dark mode at 1116×800, 1440×900 and 375×812, measuring the bottom edges (equal, with and without an "I already have an account" button); node suite 257 pass. **Not checked:** light mode on desktop, real devices. [PR #183](https://github.com/Checkmate-Prep/chess-coach/pull/183)
+
+### 184. Bigger logo, centred on the homepage on desktop
+> on the homepage, I'd like the logo (see screenshot) to be in the middle of the page on a desktop
+> [screenshot of the rook-to-king logo and "Welcome to Checkmate Prep"]
+>
+> on desktop, make logo bigger
+>
+> how can I help you get access to push changes
+>
+> i'd like to preview on my laptop first
+>
+> good. create pr
+
+**What Claude did:** on wide screens the hero (logo and "Welcome to Checkmate Prep") now spans both columns of the welcome grid and is centred, instead of sitting at the top of the left column. It's also bigger: 450px wide instead of 300px. Phones are unchanged.
+
+**Changed along the way:** without the hero, the left column was shorter than the How it works and Contribute column, and the grid spread the spare height between the title, button and feature list. An empty flexible row under the left column now takes it, so their spacing stays as before. This partly undoes #183: the two cards now start below the logo, level with the heading. The session started with read-only access, and the first request for push access was refused by the automatic permission check; it was granted when asked again after the user said they wanted it pushed. The user previewed the branch on their laptop before the PR.
+
+**Checked:** headless Chromium screenshots at 1280×900, 1440×900, 800×900 and 375×812 (light mode), the logo measured centred at 700, 1024 and 1280px; node suite 257 pass, pipeline tests OK. **Not checked:** dark mode, real devices, offline mode. [PR #184](https://github.com/Checkmate-Prep/chess-coach/pull/184)
