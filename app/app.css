@@ -163,12 +163,12 @@ h2 .info-btn{font-size:1.05rem}
   .view:has(.welcome-page){max-width:1040px;padding-top:40px}
   body:has(.welcome-page) .appbar-in{max-width:1040px}
   .welcome-page{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;align-items:start;
-    grid-template-areas:"top side" "head side" "choices side" "facts side" "example example" "foot foot"}
-  .welcome-top{justify-items:start;text-align:left}
+    grid-template-areas:"top top" "head side" "choices side" "facts side" ". side" "example example" "foot foot";
+    grid-template-rows:auto auto auto auto 1fr auto auto}
   .welcome-page>.side{align-self:end}
   .welcome-page h1{font-size:2.8rem}
   .welcome-page .lede{font-size:1.15rem}
-  .welcome-page .hero{max-width:300px}
+  .welcome-page .hero{max-width:450px}
   .welcome-page .choices{max-width:360px}
   .welcome-page .foot{margin-top:24px}
   .welcome-page>.example{align-self:start;margin-top:12px}
