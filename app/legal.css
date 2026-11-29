@@ -1,4 +1,4 @@
-/* Shared styles for the public pages: privacy.html, terms.html, delete-account.html (loaded after app.css) */
+/* Shared styles for the public pages: about.html, privacy.html, terms.html, delete-account.html (loaded after app.css) */
 .legal .appbar-in,.legal .view{max-width:44rem}
 .legal .appbar-in{flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
 .legal .brand span{white-space:nowrap}
@@ -18,6 +18,7 @@
 .legal ul,.legal ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
 .legal p{margin:0}
 .legal a{color:var(--accent);text-underline-offset:2px}
+.legal a.btn.primary{color:var(--accent-ink);text-decoration:none}
 .legal .small{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 @media (min-width:700px){
   .legal .appbar{padding-left:24px;padding-right:24px}

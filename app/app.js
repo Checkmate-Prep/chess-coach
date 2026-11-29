@@ -313,7 +313,7 @@ function heroSvg() {
 }
 
 /** The one line at the foot of the welcome and settings screens: the privacy page and who runs the app. */
-const footerHtml = '<p class="foot"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · Artware Solutions</p>';
+const footerHtml = '<p class="foot"><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · Artware Solutions</p>';
 
 /** The three steps of getting started, shown on the welcome screen and as step 1 of setup (`now` marks the current one). */
 const howItWorksHtml = (now = 0) => `<ol class="steps">

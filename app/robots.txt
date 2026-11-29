@@ -1,0 +1,6 @@
+# Checkmate Prep: every page is public. /api is the app's own backend, not content.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://checkmateprep.com/sitemap.xml

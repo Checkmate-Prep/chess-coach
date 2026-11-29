@@ -1,0 +1,39 @@
+# Checkmate Prep
+
+> Checkmate Prep is a free chess coach for your next game against a specific opponent on chess.com. Enter your chess.com username and the people you play. It downloads their public games, runs Stockfish on your device, and builds a game plan for each opponent: which opening to play, the traps they keep falling into, and the lines where they score badly. No account is needed.
+
+It is for players who meet the same people again and again on chess.com: friends, club mates, rivals, team and league opponents. It works with chess.com accounts only. It has no video lessons or human coaches.
+
+## What you get for each opponent
+
+- Opponent file: built from up to 1,500 of their recent chess.com games. Ratings, your record against them, their openings and how they score with each, where their mistakes happen, and how they use the clock.
+- Trap finder: Stockfish checks the positions they reach most often and flags moves they keep repeating that the engine refutes, with the line that punishes them.
+- Game plan, for both colours: which opening to play (preferring ones you already play), what they usually answer, the trap to aim for, and advice on time control and the clock. Every number is counted from their games.
+- AI game plan (optional): a written plan by Claude, made by Anthropic, built from the same statistics. The app asks before anything is sent.
+- Explore: step through an opening and see what they played next and how it scored.
+- Drill: punish their traps, play your prepared lines from memory, and solve positions from your own games.
+
+It also reviews your own games: blunders by phase, converting wins, the clock. Your worst moments become puzzles.
+
+## How it works
+
+1. Enter your chess.com username.
+2. Add the people you'll play.
+3. Get a game plan for each one.
+
+## Facts
+
+- Price: free. No sign-up or password required. No ads.
+- Where: the web app at https://checkmateprep.com (works on phone and desktop, and can be installed), and Android on Google Play.
+- Engine: Stockfish 19, running in your browser.
+- Games: from chess.com's public API.
+- Account: optional (Google or a code sent by email). It keeps opponents, drill progress and analysis the same on all your devices.
+- Open source, made by Artware Solutions LLC.
+
+## Pages
+
+- [About Checkmate Prep](https://checkmateprep.com/about): what it does, who it's for, common questions
+- [Privacy](https://checkmateprep.com/privacy): what is stored and where
+- [Terms](https://checkmateprep.com/terms)
+- [Android app](https://play.google.com/store/apps/details?id=com.checkmateprep.app)
+- [Source code and build log](https://github.com/Checkmate-Prep/chess-coach)
