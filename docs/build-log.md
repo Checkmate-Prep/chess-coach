@@ -1095,3 +1095,23 @@ Arrow keys were built first (plan and trap viewers, Explore) and dropped on requ
 **Changed along the way:** without the hero, the left column was shorter than the How it works and Contribute column, and the grid spread the spare height between the title, button and feature list. An empty flexible row under the left column now takes it, so their spacing stays as before. This partly undoes #183: the two cards now start below the logo, level with the heading. The session started with read-only access, and the first request for push access was refused by the automatic permission check; it was granted when asked again after the user said they wanted it pushed. The user previewed the branch on their laptop before the PR.
 
 **Checked:** headless Chromium screenshots at 1280×900, 1440×900, 800×900 and 375×812 (light mode), the logo measured centred at 700, 1024 and 1280px; node suite 257 pass, pipeline tests OK. **Not checked:** dark mode, real devices, offline mode. [PR #184](https://github.com/Checkmate-Prep/chess-coach/pull/184)
+
+### 185. Privacy and Terms links fail for installed apps
+> https://checkmateprep.com/privacy.html
+> https://checkmateprep.com/terms.html
+>
+> This site can't be reached
+> The webpage at https://checkmateprep.com/privacy.html might be temporarily down or it may have moved permanently to a new web address.
+> ERR_FAILED
+>
+> This site can't be reached
+> The webpage at https://checkmateprep.com/terms.html might be temporarily down or it may have moved permanently to a new web address.
+> ERR_FAILED
+>
+> add unit test to make sure this doesn't happen again
+
+**What Claude did:** with curl, the pages answered fine: `/privacy.html` is a 307 to `/privacy`, which answers 200. The failure came from the service worker. It caches `privacy.html`, `terms.html`, `delete-account.html` and `index.html` at install, Cloudflare redirects each to the address without `.html`, and the cached copy keeps the redirect mark. Browsers won't open a page from a redirected response a service worker hands over, so the app's own Privacy and Terms links showed ERR_FAILED for anyone with the app installed. `app/sw.js` now hands over a plain copy of any redirected response.
+
+**Changed along the way:** the request for a test came in while Claude was looking into it. `tests/sw.test.mjs` runs `sw.js` in a fake service-worker scope against a host that redirects `.html` the way Cloudflare does, and opens every page in the offline list the way a browser would. It failed on `main` with the browser's error before the fix. The note in `CLAUDE.md` about what isn't tested now says `sw.js` is only covered for opening pages from its cache.
+
+**Checked:** node suite 264 pass, pipeline tests OK, the live site's redirects with curl. **Not checked:** a real browser with the service worker (the built-in browser can't register one, and it's off on localhost). [PR #185](https://github.com/Checkmate-Prep/chess-coach/pull/185)
