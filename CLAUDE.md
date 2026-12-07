@@ -68,7 +68,7 @@ python3 -m unittest discover -s tests  # pipeline tests
 - Fixtures are synthetic games in `tests/fixtures/`. Never copy real games from `data/` or friends' usernames into tests. `parity.json` holds values that the JS and Python suites both check, so the app and the pipeline agree.
 - Coverage: add `--experimental-test-coverage --test-coverage-exclude='app/vendor/**' --test-coverage-exclude='tests/**'` to the node command; for Python, `python3 -m coverage run -m unittest discover -s tests && python3 -m coverage report` (`pip install -r requirements-dev.txt`).
 - `fakeD1()` in `tests/helpers.mjs` runs the Worker's SQL on an in-memory `node:sqlite`, so D1 handlers (`worker/results.js`) are tested without Cloudflare.
-- Not covered yet: `app.js` (UI), `board.js`, `sw.js`, `sync.js` (sign-in and syncing), the Worker's `sync.js`, `prep.js` and `index.js`, `build_report.py`. Check those in the preview; for accounts, run two browser profiles against `npm run dev`.
+- Not covered yet: `app.js` (UI), `board.js`, `sw.js` beyond opening pages from its cache (`tests/sw.test.mjs`), `sync.js` (sign-in and syncing), the Worker's `sync.js`, `prep.js` and `index.js`, `build_report.py`. Check those in the preview; for accounts, run two browser profiles against `npm run dev`.
 - Preview at phone size (375×812) in the desktop app's built-in browser. Clear `localStorage` and the `chess-prep` IndexedDB database after a test run.
 - The built-in browser can't register service workers, so offline mode can only be checked on a real device.
 - **If the browser pane is hidden, the page is hidden and Stockfish stalls.** A trap scan stuck at "0 of N" is expected there, not a bug; run engine tests with the pane visible.
