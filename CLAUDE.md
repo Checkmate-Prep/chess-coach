@@ -77,6 +77,7 @@ python3 -m unittest discover -s tests  # pipeline tests
 ## Workflow
 
 - One branch and one PR per change, from an up-to-date `main`. Each push to a PR deploys it to dev.checkmateprep.com (`.github/workflows/deploy.yml`; dev shows whichever PR pushed last). Merging to `main` deploys production, and `app/**` also to GitHub Pages (`.github/workflows/pages.yml`).
+- **Dependencies:** Dependabot (`.github/dependabot.yml`) proposes npm updates weekly, Python and GitHub Actions updates monthly, and security fixes at once. Its PRs get no secrets, so they don't deploy to dev, but merging an npm one deploys production. The "App (JavaScript)" check installs the update, runs the tests and builds the Worker without uploading it. Capacitor updates also need `npm run ios:sync` and an Xcode build. Actions are pinned to commit SHAs: keep the version comment next to each.
 - When a PR grows, update its title and description to match. PR descriptions list what was tested and what wasn't.
 - Commit messages say what changed and why.
 - After each PR, add an entry to docs/build-log.md, lightly clean the prompt where there is need for privacy.
