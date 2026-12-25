@@ -1,0 +1,43 @@
+# Dependency updates: weekly for npm, monthly for Python and for the actions the workflows use.
+# Merging an npm update deploys production (deploy.yml), so read it first; see CLAUDE.md (Workflow).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # Wait a week before proposing a new release, so a compromised one is likely to be caught first.
+    # Security fixes don't wait.
+    cooldown:
+      default-days: 7
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+      # Kept together and apart from the rest: these need `npm run ios:sync` and an Xcode build.
+      capacitor:
+        applies-to: version-updates
+        patterns: ["@capacitor/*"]
+      # Major versions come as one PR each.
+      minor-and-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: [minor, patch]
+
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+
+  # Keeps the commit SHAs that the workflows pin, and their version comments, current.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]

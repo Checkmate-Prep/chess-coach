@@ -1115,3 +1115,12 @@ Arrow keys were built first (plan and trap viewers, Explore) and dropped on requ
 **Changed along the way:** the request for a test came in while Claude was looking into it. `tests/sw.test.mjs` runs `sw.js` in a fake service-worker scope against a host that redirects `.html` the way Cloudflare does, and opens every page in the offline list the way a browser would. It failed on `main` with the browser's error before the fix. The note in `CLAUDE.md` about what isn't tested now says `sw.js` is only covered for opening pages from its cache.
 
 **Checked:** node suite 264 pass, pipeline tests OK, the live site's redirects with curl. **Not checked:** a real browser with the service worker (the built-in browser can't register one, and it's off on localhost). [PR #185](https://github.com/Checkmate-Prep/chess-coach/pull/185)
+
+### 186. Dependency updates and checks
+> open checkmate pr from [link to another Claude Code session]
+
+**What Claude did:** the other session had reviewed the security setup of several repositories and planned this change. `npm audit` listed 13 known vulnerabilities (1 critical, 6 high, 6 moderate), all in development tools such as Wrangler; `npm audit fix` leaves 2 moderate ones. Dependabot now proposes updates on a schedule (`.github/dependabot.yml`). The "App (JavaScript)" check runs `npm ci` and builds the Worker without uploading it. Before, it never installed the packages, so a broken update could pass and then deploy to production on merge. A new "Dependency review" job fails a PR that adds a version with a known high or critical vulnerability. Every action is pinned to a commit SHA, because tags can be moved and the deploy job holds the Cloudflare and Auth0 keys.
+
+**Changed along the way:** Capacitor updates get their own Dependabot PR, because they need `npm run ios:sync` and an Xcode build. The 2 moderate findings (`glob` and `minimatch`, used by the Capacitor CLI) have no fix within the versions it allows.
+
+**Checked:** the production Worker bundle is byte-for-byte the same with the old and new packages; node suite 264 pass, pipeline tests OK; the workflows and the Dependabot file pass validation. **Not checked:** an iOS sync with the newer Capacitor CLI, `npm run dev`, Dependabot's first run (it starts after the merge). [PR #186](https://github.com/Checkmate-Prep/chess-coach/pull/186)
